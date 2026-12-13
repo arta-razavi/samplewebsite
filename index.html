@@ -5,10 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <link rel="stylesheet" href="./editpage-starter.css">
-</head>
-<body>
+<style data-editpage-theme="%7B%22background%22%3A%22%23ffffff%22%2C%22outlines%22%3Atrue%2C%22primary%22%3A6%2C%22secondary%22%3A3%2C%22margin%22%3A16%2C%22gap%22%3A8%2C%22fonts%22%3A%5B%7B%22id%22%3A%22page%22%2C%22name%22%3A%22Page%22%2C%22value%22%3A%22system-ui%2C%20sans-serif%22%7D%2C%7B%22id%22%3A%22secondary%22%2C%22name%22%3A%22Alternate%22%2C%22value%22%3A%22Georgia%2C%20serif%22%7D%5D%2C%22sizes%22%3A%5B%7B%22id%22%3A%22body%22%2C%22name%22%3A%22Body%22%2C%22value%22%3A15%7D%2C%7B%22id%22%3A%22small%22%2C%22name%22%3A%22Small%22%2C%22value%22%3A13%7D%2C%7B%22id%22%3A%22heading%22%2C%22name%22%3A%22Heading%22%2C%22value%22%3A24%7D%5D%2C%22colors%22%3A%5B%7B%22id%22%3A%22text%22%2C%22name%22%3A%22Text%22%2C%22value%22%3A%22%23202433%22%7D%2C%7B%22id%22%3A%22surface%22%2C%22name%22%3A%22Surface%22%2C%22value%22%3A%22%23ffffff%22%7D%2C%7B%22id%22%3A%22accent%22%2C%22name%22%3A%22Accent%22%2C%22value%22%3A%22%23345ba8%22%7D%5D%7D">:root{--ep-primary:6px;--ep-secondary:3px;--ep-margin:16px;--ep-gap:8px;--ep-font:system-ui, sans-serif}body{font-family:var(--ep-font);background-color:#ffffff}</style>
+<style data-editpage-layout-style>
+body:has(> [data-editpage-layout]) {margin:0}
+[data-editpage-layout] {
+  --ep-edge:var(--ep-margin,24px); --ep-space:var(--ep-gap,12px);
+  display:grid; grid-template-columns:fit-content(44%) minmax(0,1fr) fit-content(44%);
+  grid-template-rows:auto 1fr; min-height:100vh; min-height:100dvh; width:100%;
+}
+[data-editpage-layout]:has(> [data-editpage-region=header]) {
+  height:100dvh; grid-template-rows:auto minmax(0,1fr);
+}
+[data-editpage-layout]:has(> [data-editpage-region=left]):has(> [data-editpage-region=right]) {
+  grid-template-columns:fit-content(31%) minmax(0,1fr) fit-content(31%);
+}
+[data-editpage-main],[data-editpage-region] {
+  min-width:0; box-sizing:border-box; padding:var(--ep-edge); overflow-wrap:anywhere;
+  gap:var(--ep-space);
+}
+[data-editpage-main] {grid-area:2 / 2; overflow:auto; min-height:0}
+[data-editpage-region] {display:flex; flex-direction:column; align-items:flex-start; overflow:auto}
+[data-editpage-region=header] {
+  grid-area:1 / 1 / 2 / -1; max-height:70dvh; flex-flow:row wrap; align-items:center;
+  border-bottom:1px solid #d5d9e2;
+}
+[data-editpage-region=left] {grid-area:2 / 1; border-right:1px solid #d5d9e2}
+[data-editpage-region=right] {grid-area:2 / 3; border-left:1px solid #d5d9e2}
+[data-editpage-rows], [data-editpage-row], [data-editpage-type=window],
+[data-editpage-type=toggle] > div {
+  display:flex; flex-wrap:wrap; gap:var(--ep-space); align-items:flex-start; align-content:flex-start;
+}
+[data-editpage-rows] {flex-flow:column nowrap; align-items:stretch; container-type:inline-size}
+[data-editpage-row] {min-width:0; width:100%; margin-top:var(--ep-y,0px)}
+[data-editpage-row] > [data-editpage-id] {
+  --ep-indent:min(var(--ep-x,0px),max(0px,100% - var(--ep-width,120px)));
+  margin-inline-start:var(--ep-indent)!important;
+  max-width:calc(100% - var(--ep-indent))!important;
+}
+[data-editpage-layout] [data-editpage-id], [data-editpage-region] > *,
+[data-editpage-type=toolbar] > * {
+  min-width:0; max-width:100%; overflow-wrap:anywhere; white-space:normal; box-sizing:border-box;
+}
+[data-editpage-layout] [data-editpage-id] {position:static; margin:0; flex-shrink:0}
+[data-editpage-type=window]:has(> [data-editpage-id]) {padding:var(--ep-space)!important}
+@container (max-width:480px) {
+  [data-editpage-row] > [data-editpage-id] {--ep-indent:0px}
+}
+
+.ep-disclosure>summary {display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;list-style:none;cursor:pointer;position:relative}
+.ep-disclosure>summary::-webkit-details-marker {display:none}
+.ep-disclosure>summary::after,.ep-disclosure>summary::before {content:"";width:12px;height:1.5px;background:currentColor}
+.ep-disclosure>summary::before {position:absolute;right:0;top:calc(50% - .75px);transform:rotate(90deg);transition:transform .2s ease}
+.ep-disclosure[open]>summary::before {transform:rotate(0)}
+.ep-section-list>.ep-disclosure>summary::before,.ep-section-list>.ep-disclosure>summary::after,
+.ep-drawer>summary::before,.ep-drawer>summary::after {content:none}
+.ep-disclosure[open]>div {animation:ep-reveal .2s ease}
+@keyframes ep-reveal {from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.ep-disclosure>summary::before,.ep-disclosure[open]>div{animation:none;transition:none}}
+</style></head>
+<body><!--editpage:layout--><div data-editpage-layout=""><aside data-editpage-region="left" data-editpage-id="fbec3137-0ff8-4dc0-864c-af57800f33cf" data-editpage-type="sidebar" data-editpage-options="{&quot;side&quot;:&quot;left&quot;,&quot;label&quot;:&quot;&quot;,&quot;body&quot;:&quot;&quot;,&quot;presets&quot;:{&quot;font&quot;:&quot;page&quot;,&quot;size&quot;:&quot;body&quot;,&quot;color&quot;:&quot;text&quot;,&quot;bg&quot;:&quot;surface&quot;},&quot;font&quot;:&quot;system-ui, sans-serif&quot;,&quot;size&quot;:15,&quot;color&quot;:&quot;#202433&quot;,&quot;bg&quot;:&quot;#ffffff&quot;,&quot;pageFont&quot;:true,&quot;buttonMode&quot;:false}" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 15px; color: rgb(32, 36, 51); line-height: 1.4; box-sizing: border-box; background-color: rgb(255, 255, 255);"><a href="index.html" data-editpage-id="2c1e1a69-539a-49b5-8ecb-4ab589208c75" data-editpage-type="text" data-editpage-options="{&quot;label&quot;:&quot;Engineering\nPortfolio&quot;,&quot;buttonMode&quot;:true,&quot;href&quot;:&quot;index.html&quot;,&quot;presets&quot;:{&quot;font&quot;:&quot;page&quot;,&quot;size&quot;:&quot;body&quot;,&quot;color&quot;:&quot;custom&quot;,&quot;bg&quot;:&quot;surface&quot;},&quot;font&quot;:&quot;system-ui, sans-serif&quot;,&quot;size&quot;:15,&quot;color&quot;:&quot;#dd4b31&quot;,&quot;pageFont&quot;:true,&quot;bg&quot;:&quot;#ffffff&quot;,&quot;bold&quot;:true}" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 15px; color: rgb(221, 75, 49); font-weight: 700; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; background: transparent; border: 0px; padding: 0px; text-decoration: none; cursor: pointer;"><span data-editpage-text="label" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 15px; color: rgb(221, 75, 49); font-weight: 700; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere;">Engineering
+Portfolio</span></a></aside><div data-editpage-main=""><div data-editpage-rows=""></div><!--editpage:content-->
   <main></main>
 
   </main>
-</body>
+<!--editpage:/content--></div></div><!--editpage:/layout--></body>
 </html>
