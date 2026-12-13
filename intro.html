@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>intro</title>
+<style data-editpage-theme="%7B%22background%22%3A%22%23f5f5f5%22%2C%22outlines%22%3Atrue%2C%22primary%22%3A20%2C%22secondary%22%3A3%2C%22margin%22%3A20%2C%22gap%22%3A0%2C%22fonts%22%3A%5B%7B%22id%22%3A%22page%22%2C%22name%22%3A%22Primary%22%2C%22value%22%3A%22system-ui%2C%20sans-serif%22%7D%2C%7B%22id%22%3A%22secondary%22%2C%22name%22%3A%22Secondary%22%2C%22value%22%3A%22system-ui%2C%20sans-serif%22%7D%5D%2C%22sizes%22%3A%5B%7B%22id%22%3A%22body%22%2C%22name%22%3A%22Primary%22%2C%22value%22%3A20%7D%2C%7B%22id%22%3A%22small%22%2C%22name%22%3A%22Secondary%22%2C%22value%22%3A20%7D%2C%7B%22id%22%3A%22heading%22%2C%22name%22%3A%22Tertiary%22%2C%22value%22%3A22%7D%2C%7B%22id%22%3A%222af188d9-5bf0-43b5-a2fe-54799c042b95%22%2C%22name%22%3A%22Header%22%2C%22value%22%3A40%7D%2C%7B%22id%22%3A%228fbf8e7e-76bf-476f-b898-3b17b3d70c92%22%2C%22name%22%3A%22Button%22%2C%22value%22%3A16%7D%5D%2C%22colors%22%3A%5B%7B%22id%22%3A%22text%22%2C%22name%22%3A%22Primary%22%2C%22value%22%3A%22%23202433%22%7D%2C%7B%22id%22%3A%22surface%22%2C%22name%22%3A%22Secondary%22%2C%22value%22%3A%22%23ffffff%22%7D%2C%7B%22id%22%3A%22accent%22%2C%22name%22%3A%22Tertiary%22%2C%22value%22%3A%22%23ff270f%22%7D%5D%7D">:root{--ep-primary:20px;--ep-secondary:3px;--ep-margin:20px;--ep-gap:0px;--ep-font:system-ui, sans-serif}body{font-family:var(--ep-font);background-color:#f5f5f5}</style>
+<style data-editpage-layout-style>
+body:has(> [data-editpage-layout]) {margin:0}
+[data-editpage-layout] {
+  --ep-edge:var(--ep-margin,24px); --ep-space:var(--ep-gap,12px);
+  display:grid; grid-template-columns:fit-content(44%) minmax(0,1fr) fit-content(44%);
+  grid-template-rows:auto 1fr; min-height:100vh; min-height:100dvh; width:100%;
+}
+[data-editpage-layout]:has(> [data-editpage-region=header]) {
+  height:100dvh; grid-template-rows:auto minmax(0,1fr);
+}
+[data-editpage-layout]:has(> [data-editpage-region=left]):has(> [data-editpage-region=right]) {
+  grid-template-columns:fit-content(31%) minmax(0,1fr) fit-content(31%);
+}
+[data-editpage-main],[data-editpage-region] {
+  min-width:0; box-sizing:border-box; padding:var(--ep-edge); overflow-wrap:anywhere;
+  gap:var(--ep-space);
+}
+[data-editpage-main] {grid-area:2 / 2; overflow:auto; min-height:0}
+[data-editpage-region] {display:flex; flex-direction:column; align-items:flex-start; overflow:auto}
+[data-editpage-region=header] {
+  grid-area:1 / 1 / 2 / -1; max-height:70dvh; flex-flow:row wrap; align-items:center;
+  border-bottom:1px solid #d5d9e2;
+}
+[data-editpage-region=left] {grid-area:2 / 1; border-right:1px solid #d5d9e2}
+[data-editpage-region=right] {grid-area:2 / 3; border-left:1px solid #d5d9e2}
+[data-editpage-rows], [data-editpage-row], [data-editpage-type=window],
+[data-editpage-type=toggle] > div {
+  display:flex; flex-wrap:wrap; gap:var(--ep-space); align-items:flex-start; align-content:flex-start;
+}
+[data-editpage-rows] {flex-flow:column nowrap; align-items:stretch; container-type:inline-size}
+[data-editpage-row] {min-width:0; width:100%; margin-top:var(--ep-y,0px)}
+[data-editpage-row] > [data-editpage-id] {
+  --ep-indent:min(var(--ep-x,0px),max(0px,100% - var(--ep-width,120px)));
+  margin-inline-start:var(--ep-indent)!important;
+  max-width:calc(100% - var(--ep-indent))!important;
+}
+[data-editpage-layout] [data-editpage-id], [data-editpage-region] > *,
+[data-editpage-type=toolbar] > * {
+  min-width:0; max-width:100%; overflow-wrap:anywhere; white-space:normal; box-sizing:border-box;
+}
+[data-editpage-layout] [data-editpage-id] {position:static; margin:0; flex-shrink:0}
+[data-editpage-type=window]:has(> [data-editpage-id]) {padding:var(--ep-space)!important}
+[data-editpage-layout] [data-editpage-grid] {
+  display:grid;grid-template-columns:var(--ep-columns);grid-template-rows:var(--ep-lines);
+  align-items:start;justify-items:start;align-content:start;gap:0;
+}
+[data-editpage-grid] > [data-editpage-row] {display:contents}
+[data-editpage-grid] > :not([data-editpage-row]),[data-editpage-grid] > [data-editpage-row] > [data-editpage-id] {
+  --ep-col:1 / -1;--ep-line:auto;--ep-after:0px;--ep-below:0px;--ep-extra:0px;
+  grid-column:var(--ep-col);grid-row:var(--ep-line);
+  margin:var(--ep-extra) var(--ep-after) var(--ep-below) 0!important;
+  max-width:max(0px,calc(100% - var(--ep-after,0px)))!important;min-width:0;
+}
+@container (max-width:480px) {
+  [data-editpage-row] > [data-editpage-id] {--ep-indent:0px}
+}
+
+.ep-disclosure>summary {display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;list-style:none;cursor:pointer;position:relative}
+.ep-disclosure>summary::-webkit-details-marker {display:none}
+.ep-disclosure>summary::after,.ep-disclosure>summary::before {content:"";width:12px;height:1.5px;background:currentColor}
+.ep-disclosure>summary::before {position:absolute;right:0;top:calc(50% - .75px);transform:rotate(90deg);transition:transform .2s ease}
+.ep-disclosure[open]>summary::before {transform:rotate(0)}
+.ep-section-list>.ep-disclosure>summary::before,.ep-section-list>.ep-disclosure>summary::after,
+.ep-drawer>summary::before,.ep-drawer>summary::after {content:none}
+.ep-disclosure[open]>div {animation:ep-reveal .2s ease}
+@keyframes ep-reveal {from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.ep-disclosure>summary::before,.ep-disclosure[open]>div{animation:none;transition:none}}
+</style></head>
+<body><!--editpage:layout--><div data-editpage-layout=""><div data-editpage-main=""><div data-editpage-rows="" data-editpage-grid="" style="--ep-columns: minmax(0,min(82.5625px,max(4.341728836838653%,calc(9.84290545235828% - 11.024054106641273px + 0.02px)))) minmax(0,min(118.66145706176758px,max(6.240071097003699%,calc(14.146537504291295% - 15.844122004806252px + 0.02px)))) minmax(0,min(304.8802299499512px,max(16.032790748290115%,calc(36.34709798868276% - 40.708749747324696px + 0.02px)))) minmax(0,1fr); --ep-lines: minmax(min-content,151.8541717529297px) minmax(min-content,30.791671752929688px) minmax(min-content,94.65625px) minmax(min-content,71.02084350585938px) auto;"><div data-editpage-row=""><p data-editpage-id="ca272b5b-1699-4398-a0ea-8435ebcc322c" data-editpage-type="text" data-editpage-options="{&quot;label&quot;:&quot;Engineering Portfolio&quot;,&quot;presets&quot;:{&quot;font&quot;:&quot;page&quot;,&quot;size&quot;:&quot;heading&quot;,&quot;color&quot;:&quot;accent&quot;,&quot;bg&quot;:&quot;surface&quot;},&quot;font&quot;:&quot;system-ui, sans-serif&quot;,&quot;size&quot;:22,&quot;color&quot;:&quot;#ff270f&quot;,&quot;bg&quot;:&quot;#ffffff&quot;,&quot;pageFont&quot;:true,&quot;bold&quot;:true}" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 22px; color: rgb(255, 39, 15); font-weight: 700; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; background-color: transparent; margin: 0px; --ep-col: 2 / 4; --ep-line: 2 / 3; --ep-after: var(--ep-space); --ep-below: var(--ep-space);"><span data-editpage-text="label" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 22px; color: rgb(255, 39, 15); font-weight: 700; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere;">Engineering Portfolio</span></p></div><div data-editpage-row=""><div data-editpage-id="35385f86-9cc8-42fa-96ff-caa9746a167e" data-editpage-type="window" data-editpage-options="{&quot;label&quot;:&quot;Custom window&quot;,&quot;width&quot;:444.69793701171875,&quot;height&quot;:336,&quot;radiusMode&quot;:&quot;primary&quot;,&quot;radius&quot;:6,&quot;presets&quot;:{&quot;bg&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;custom&quot;},&quot;bg&quot;:&quot;#ffffff&quot;,&quot;stroke&quot;:&quot;#d5d9e2&quot;,&quot;pageFont&quot;:false,&quot;outlined&quot;:true}" style="font-family: system-ui, sans-serif; font-size: 15px; color: rgb(32, 36, 51); font-weight: 400; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; background-color: rgb(255, 255, 255); border: 1px solid rgb(213, 217, 226); padding: 0px; border-radius: var(--ep-primary, 6px); width: 444.698px; height: 336px; max-width: 100%; margin: 0px; overflow: auto; --ep-col: 4 / -1; --ep-line: 2 / -1; --ep-after: 0px; --ep-below: 0px;"></div></div><div data-editpage-row=""><p data-editpage-id="376a7587-95f7-4f19-ad4b-c7d982ad6f1e" data-editpage-type="text" data-editpage-options="{&quot;label&quot;:&quot;Arta Razavi&quot;,&quot;presets&quot;:{&quot;font&quot;:&quot;page&quot;,&quot;size&quot;:&quot;custom&quot;,&quot;color&quot;:&quot;text&quot;,&quot;bg&quot;:&quot;surface&quot;},&quot;font&quot;:&quot;system-ui, sans-serif&quot;,&quot;size&quot;:60,&quot;color&quot;:&quot;#202433&quot;,&quot;bg&quot;:&quot;#ffffff&quot;,&quot;pageFont&quot;:true,&quot;bold&quot;:true}" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 60px; color: rgb(32, 36, 51); font-weight: 700; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; background-color: transparent; margin: 0px; --ep-col: 2 / 4; --ep-line: 3 / 4; --ep-after: var(--ep-space); --ep-below: var(--ep-space);"><span data-editpage-text="label" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 60px; color: rgb(32, 36, 51); font-weight: 700; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere;">Arta Razavi</span></p></div><div data-editpage-row=""><p data-editpage-id="1e454b67-a6cd-4273-bde0-6961971f0d32" data-editpage-type="text" data-editpage-options="{&quot;label&quot;:&quot;I'm a third year engineering physics student designing, building and testing my ideas.\n&quot;,&quot;presets&quot;:{&quot;font&quot;:&quot;page&quot;,&quot;size&quot;:&quot;custom&quot;,&quot;color&quot;:&quot;text&quot;,&quot;bg&quot;:&quot;surface&quot;},&quot;font&quot;:&quot;system-ui, sans-serif&quot;,&quot;size&quot;:18,&quot;color&quot;:&quot;#202433&quot;,&quot;bg&quot;:&quot;#ffffff&quot;,&quot;pageFont&quot;:true,&quot;width&quot;:360.69793701171875}" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 18px; color: rgb(32, 36, 51); font-weight: 400; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; background-color: transparent; margin: 0px; width: 360.698px; --ep-col: 2 / 4; --ep-line: 4 / 5; --ep-after: var(--ep-space); --ep-below: var(--ep-space);"><span data-editpage-text="label" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 18px; color: rgb(32, 36, 51); font-weight: 400; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere;">I'm a third year engineering physics student designing, building and testing my ideas.
+</span></p></div><div data-editpage-row=""><button type="button" data-editpage-id="7bbbbdd1-5482-41f1-8aeb-8ad35d6eb47e" data-editpage-type="button" data-editpage-options="{&quot;label&quot;:&quot;Projects&quot;,&quot;radiusMode&quot;:&quot;primary&quot;,&quot;radius&quot;:20,&quot;presets&quot;:{&quot;font&quot;:&quot;page&quot;,&quot;size&quot;:&quot;custom&quot;,&quot;color&quot;:&quot;text&quot;,&quot;bg&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;custom&quot;},&quot;font&quot;:&quot;system-ui, sans-serif&quot;,&quot;size&quot;:16,&quot;color&quot;:&quot;#202433&quot;,&quot;bg&quot;:&quot;#ffffff&quot;,&quot;stroke&quot;:&quot;#d5d9e2&quot;,&quot;pageFont&quot;:true,&quot;outlined&quot;:true,&quot;bold&quot;:false,&quot;width&quot;:99.74998474121094}" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 16px; color: rgb(32, 36, 51); font-weight: 400; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; background-color: rgb(255, 255, 255); border: 1px solid rgb(213, 217, 226); padding: 7px 12px; border-radius: var(--ep-primary, 20px); display: inline-flex; text-decoration: none; cursor: pointer; width: 99.75px; justify-content: center; align-items: center; --ep-col: 2 / 3; --ep-line: 5 / -1; --ep-after: var(--ep-space); --ep-below: 0px;"><span data-editpage-text="label" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 16px; color: rgb(32, 36, 51); font-weight: 400; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere;">Projects</span></button></div><div data-editpage-row=""><button type="button" data-editpage-id="7477ff50-2c95-493e-9de0-d69376bbea62" data-editpage-type="button" data-editpage-options="{&quot;label&quot;:&quot;Button&quot;,&quot;radiusMode&quot;:&quot;primary&quot;,&quot;radius&quot;:20,&quot;presets&quot;:{&quot;font&quot;:&quot;page&quot;,&quot;size&quot;:&quot;body&quot;,&quot;color&quot;:&quot;text&quot;,&quot;bg&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;custom&quot;},&quot;font&quot;:&quot;system-ui, sans-serif&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;#202433&quot;,&quot;bg&quot;:&quot;#ffffff&quot;,&quot;stroke&quot;:&quot;#d5d9e2&quot;,&quot;pageFont&quot;:true,&quot;outlined&quot;:true}" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 20px; color: rgb(32, 36, 51); font-weight: 400; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; background-color: rgb(255, 255, 255); border: 1px solid rgb(213, 217, 226); padding: 7px 12px; border-radius: var(--ep-primary, 20px); display: inline-block; text-decoration: none; cursor: pointer; --ep-col: 3 / 4; --ep-line: 5 / -1; --ep-after: var(--ep-space); --ep-below: 0px;"><span data-editpage-text="label" style="font-family: var(--ep-font, system-ui, sans-serif); font-size: 20px; color: rgb(32, 36, 51); font-weight: 400; white-space: pre-wrap; line-height: 1.4; box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere;">Button</span></button></div></div><!--editpage:content-->
+<!--editpage:/content--></div></div><!--editpage:/layout--></body>
+</html>
